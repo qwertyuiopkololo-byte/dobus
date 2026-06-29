@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_prices_title">НИЗКИЕ ЦЕНЫ</string>
+    <string name="info_prices_desc">Доступные и выгодно низкие цены на весь товарный ассортимент. Гарантия лучших цен!</string>
+    <string name="info_quality_title">ГАРАНТИЯ И КАЧЕСТВО</string>
+    <string name="info_quality_desc">Товар подтвержден знаком качества мировых и отечественных брендов с предоставлением гарантии на него.</string>
+    <string name="info_delivery_title">ДОСТАВКА</string>
+    <string name="info_delivery_desc">Оперативная доставка транспортными компаниями во все регионы России. Самовывоз со склада в Москве.</string>
+    <string name="info_service_title">РЕМОНТ И СЕРВИС</string>
+    <string name="info_service_desc">Профессиональное сервисное обслуживание через собственный Центр технического обслуживания (ЦТО).</string>
+    <string name="logo_dobus">DOBUS</string>
+    <string name="logo_zebra">Zebra</string>
+    <string name="logo_motorola">Motorola Solutions</string>
+    <string name="promo_badge">Акция!</string>
+    <string name="choose">ВЫБРАТЬ</string>
+    <string name="sort_label">Сортировка</string>
+    <string name="comparison_label">СРАВНЕНИЕ ТОВАРОВ (0)</string>
+
+    <string name="cto_callout"><![CDATA[Уважаемые клиенты, для максимально быстрого ремонта вашего оборудования у нас в ЦТО заполните форму до или после отправки.<br/><br/>Увидев от Вас эту задачу, мы будем понимать суть поломки еще до того, как посылка приедет к нам, а значит ремонт пройдет быстрее. И мы сможем раньше вернуть Вам рабочее оборудование.]]></string>
+</resources>

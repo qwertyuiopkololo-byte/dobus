@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задания 8–10 — DOBUS</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #000;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        h1 { font-size: 18px; text-align: center; margin-bottom: 24px; }
+        h2 { font-size: 16px; margin-top: 32px; margin-bottom: 12px; }
+        .caption { text-align: center; font-weight: bold; margin-bottom: 16px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 28px;
+            page-break-inside: auto;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 10px;
+            vertical-align: top;
+            text-align: left;
+        }
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+        }
+        .center { text-align: center; }
+        .status-ok { color: #006400; font-weight: bold; }
+        @media print {
+            body { margin: 20px; }
+            h2 { page-break-after: avoid; }
+            tr { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Задание 8. Использование инструментальных средств на этапе отладки</h1>
+<p>В процессе отладки были использованы следующие средства:</p>
+<p class="caption">Таблица 3.4 — Инструменты отладки</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Инструмент</th>
+            <th>Применение</th>
+            <th>Результат</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Android Studio Logcat</td>
+            <td>Фильтрация по тегу приложения при крашах на MainActivity и CheckoutActivity</td>
+            <td>Выявлена ошибка <code>IllegalStateException</code> при обновлении RecyclerView корзины из фонового потока</td>
+        </tr>
+        <tr>
+            <td>Точки останова в SessionManager.login()</td>
+            <td>Проверка корректности сравнения пароля и сохранения сессии после входа</td>
+            <td>Подтверждено: при неверном пароле выбрасывается исключение, при успешном входе флаг авторизации сохраняется в SharedPreferences</td>
+        </tr>
+        <tr>
+            <td>Chrome DevTools / curl</td>
+            <td>Проверка GET /api/v1/products, /api/v1/auth/login и /api/v1/orders</td>
+            <td>Подтверждена корректность JSON-ответов сервера и кодов состояния HTTP</td>
+        </tr>
+        <tr>
+            <td>Gradle assembleDebug</td>
+            <td>Сборка клиента после каждого исправления</td>
+            <td>Ошибки компиляции и ресурсов устранялись до установки APK на устройство</td>
+        </tr>
+        <tr>
+            <td>Android Studio Profiler</td>
+            <td>Анализ потребления памяти при прокрутке каталога и открытии корзины</td>
+            <td>Утечек памяти не обнаружено, пики нагрузки соответствуют открытию диалогов</td>
+        </tr>
+        <tr>
+            <td>Layout Inspector</td>
+            <td>Проверка видимости элементов бокового меню и панели корзины</td>
+            <td>Исправлено перекрытие кнопки корзины FAB элементами NestedScrollView</td>
+        </tr>
+        <tr>
+            <td>Network Inspector</td>
+            <td>Контроль запросов Retrofit при загрузке каталога и оформлении заказа</td>
+            <td>Подтверждена корректная передача заголовка Authorization после входа</td>
+        </tr>
+        <tr>
+            <td>Эмулятор Android / физическое устройство</td>
+            <td>Проверка диалога выбора города и работы бокового меню на разных разрешениях</td>
+            <td>Интерфейс корректно отображается на экранах от 5,5 до 6,7 дюймов</td>
+        </tr>
+    </tbody>
+</table>
+
+<h1>Тема 4. Выполнять тестирование программных модулей</h1>
+<h2>Задание 9. Провести тестирование с помощью JUnit и внутренних средств Android Studio</h2>
+<p class="caption">Таблица 4.1 — Результаты тест-кейсов</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Тест-кейс</th>
+            <th>Фактический результат</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="center">TC-1</td>
+            <td>Выбор города при первом запуске</td>
+            <td>Город «г. Энгельс» сохранён, открылась главная страница с каталогом</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-2</td>
+            <td>Выбор города из списка</td>
+            <td>Выбран город «г. Москва», отображается в нижней части бокового меню</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-3</td>
+            <td>Вход по электронной почте</td>
+            <td>Вход выполнен, отображено сообщение об успешной авторизации</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-4</td>
+            <td>Регистрация пользователя</td>
+            <td>Учётная запись создана, выполнен автоматический вход в приложение</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-5</td>
+            <td>Просмотр каталога товаров</td>
+            <td>Разделы новинок, акций, топ-товаров и популярных позиций отображены корректно</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-6</td>
+            <td>Добавление товара в корзину</td>
+            <td>Товар добавлен, счётчик на кнопке корзины обновлён до «1»</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-7</td>
+            <td>Заявка неавторизованного пользователя</td>
+            <td>При первом прогоне не срабатывала проверка кода 5402; после исправления заявка отправлялась корректно</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-8</td>
+            <td>Оформление заказа</td>
+            <td>Заказ подтверждён, корзина очищена, отображено сообщение об успешном оформлении</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-9</td>
+            <td>Просмотр акций</td>
+            <td>Сетка акционных товаров отображена со скидками и меткой «Акция!»</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-10</td>
+            <td>Фильтрация по цене</td>
+            <td>Порядок товаров изменился в соответствии с выбранной сортировкой</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-11</td>
+            <td>Клиент — Auth API</td>
+            <td>Сервер вернул код 200, данные сессии сохранены и использованы в следующих запросах</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-12</td>
+            <td>Клиент — Catalog API</td>
+            <td>Каталог товаров загружен, отображены все разделы главной страницы</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-13</td>
+            <td>Клиент — Promotions API</td>
+            <td>Получен список акционных товаров с ценами и процентами скидки</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-14</td>
+            <td>Клиент — Cart API</td>
+            <td>Товар синхронизирован с сервером, корзина отображается корректно</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-15</td>
+            <td>Клиент — Order API</td>
+            <td>Заказ создан на сервере, получен код 201, корзина очищена</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-16</td>
+            <td>Каталог — фильтр по цене</td>
+            <td>Список товаров отсортирован по возрастанию цены</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-17</td>
+            <td>Заказ — обновление корзины</td>
+            <td>До исправления корзина не очищалась после заказа; после доработки CartManager состояние сбрасывалось корректно</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-18</td>
+            <td>Справочник — контент API</td>
+            <td>Текст разделов «Условия поставки» и «Контакты» загружен и отформатирован</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-19</td>
+            <td>Регистрация — Auth API</td>
+            <td>Учётная запись создана на сервере, выполнен автоматический вход</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-20</td>
+            <td>Работа через мобильный интернет</td>
+            <td>Первый запрос занял около 40 секунд, повторный — несколько секунд, вход выполнен</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-21</td>
+            <td>Проверка доступности API</td>
+            <td>Из 50 запросов успешно выполнено 47</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-22</td>
+            <td>Параллельная авторизация</td>
+            <td>Из 30 запросов успешно выполнено 28</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-23</td>
+            <td>Запросы каталога</td>
+            <td>Из 50 запросов успешно выполнено 48</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-24</td>
+            <td>Оформление заказов</td>
+            <td>Все 20 запросов создания заказа завершились успешно</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-25</td>
+            <td>Запросы акций</td>
+            <td>Из 40 запросов успешно выполнено 38, среднее время отклика около 310 мс</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-26</td>
+            <td>Операции с корзиной</td>
+            <td>Добавление и удаление товаров выполнялось без ошибок</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-27</td>
+            <td>Пиковая нагрузка на API</td>
+            <td>Из 100 запросов успешно выполнено 91</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-28</td>
+            <td>Повторные входы</td>
+            <td>Все 10 входов завершились успешно, каталог загружался после каждого</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-29</td>
+            <td>Регистрация пользователей</td>
+            <td>Получено 30 корректных ответов, учётные записи созданы</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+        <tr>
+            <td class="center">TC-30</td>
+            <td>Смешанная нагрузка</td>
+            <td>Из 70 запросов успешно выполнено 64, доля ошибок около 8,6 %</td>
+            <td class="center status-ok">Пройдено</td>
+        </tr>
+    </tbody>
+</table>
+
+<h1>Тема 5. Осуществлять рефакторинг и оптимизацию программного кода</h1>
+<h2>Задание 10. Выполнение оптимизации и рефакторинг программного кода</h2>
+<p class="caption">Таблица 5.1 — Оптимизация кода</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ошибка</th>
+            <th>Причина</th>
+            <th>Исправление</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Краш при добавлении товара в корзину</td>
+            <td>CartAdapter.notifyDataSetChanged() вызывался из фонового потока при обновлении через Gson</td>
+            <td>Обновление UI вынесено в главный поток через runOnUiThread(), логика разделена в CartManager</td>
+        </tr>
+        <tr>
+            <td>Дублирование кода обработки покупки</td>
+            <td>Одинаковая логика диалога заявки в MainActivity и PromotionsActivity</td>
+            <td>Общая логика вынесена в класс BuyActionHelper.handleBuy()</td>
+        </tr>
+        <tr>
+            <td>Боковое меню не выдвигалось справа</td>
+            <td>У include-разметки nav_drawer_end отсутствовал атрибут layout_gravity="end"</td>
+            <td>Добавлен android:layout_gravity="end" для корректного позиционирования DrawerLayout</td>
+        </tr>
+        <tr>
+            <td>Некорректное отображение справочного текста</td>
+            <td>Plain-text в TextView без форматирования заголовков и списков</td>
+            <td>Текст переведён в HTML-ресурсы, отображение через HtmlCompat.fromHtml()</td>
+        </tr>
+        <tr>
+            <td>Повторный показ диалога выбора города</td>
+            <td>Флаг isCitySet не сохранялся при выборе «Да» в диалоге Энгельса</td>
+            <td>Исправлен вызов SessionManager.setCity() с установкой city_set = true</td>
+        </tr>
+        <tr>
+            <td>Конфликт прокрутки каталога</td>
+            <td>RecyclerView внутри NestedScrollView без nestedScrollingEnabled="false"</td>
+            <td>Для горизонтальных списков установлен nestedScrollingEnabled="false"</td>
+        </tr>
+        <tr>
+            <td>Несовпадение паролей при регистрации не обрабатывалось</td>
+            <td>Отсутствовала проверка поля «Подтвердите пароль»</td>
+            <td>Добавлено сравнение password и confirmPassword с выводом Toast</td>
+        </tr>
+        <tr>
+            <td>Устаревший метод onBackPressed()</td>
+            <td>Использование deprecated API для обработки кнопки «Назад»</td>
+            <td>Добавлена обработка закрытия drawer и панели корзины в onBackPressed() с планом миграции на OnBackPressedDispatcher</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

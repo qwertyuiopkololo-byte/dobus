@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerContent"
+    android:layout_width="280dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="end"
+    android:background="@color/white"
+    android:elevation="8dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/dobus_dark"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:text="@string/menu"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/menuPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuCategories"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_categories" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuDelivery"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_delivery" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuPromotions"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_promotions" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="12dp"
+                    android:paddingTop="12dp"
+                    android:text="@string/filters_title"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/sortGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="8dp">
+
+                    <RadioButton
+                        android:id="@+id/sortPriceAsc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_price_asc" />
+
+                    <RadioButton
+                        android:id="@+id/sortPriceDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_price_desc" />
+
+                    <RadioButton
+                        android:id="@+id/sortNameAsc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_name_asc" />
+
+                    <RadioButton
+                        android:id="@+id/sortNameDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sort_name_desc" />
+                </RadioGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuPartners"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_partners" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuCto"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_cto" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuAbout"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_about" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuContacts"
+                    style="@style/MenuButton"
+                    android:text="@string/menu_contacts" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/menuAccount"
+                    style="@style/MenuButton"
+                    android:text="@string/personal_account" />
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/categoriesPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/categoriesBack"
+                style="@style/MenuButton"
+                android:text="@string/back_to_menu" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="8dp"
+                android:text="@string/menu_categories"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/drawerCategoriesList"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/drawerCity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dobus_section_bg"
+        android:gravity="end"
+        android:padding="16dp"
+        android:text="@string/default_city"
+        android:textColor="@color/dobus_red"
+        android:textStyle="bold" />
+</LinearLayout>
